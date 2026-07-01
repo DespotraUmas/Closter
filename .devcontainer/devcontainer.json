@@ -1,0 +1,23 @@
+{
+  "name": "Computo Avanzado MPI Sandbox",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "version": "latest",
+      "moby": true,
+      "dockerDashComposeVersion": "v2"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance"
+      ]
+    }
+  },
+  "postCreateCommand": "python3 --version && mpirun --version && python3 -c \"from mpi4py import MPI; print('mpi4py funcionando')\" && docker --version && docker compose version",
+  "remoteUser": "root"
+}
